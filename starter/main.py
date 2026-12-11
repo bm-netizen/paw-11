@@ -53,4 +53,4 @@ app.add_middleware(
 # jawaban Bagian 2 no 4
 @app.get("/halo/{nama}")
 def halo(nama: str):
-    return {"pesan": f"Halo, {beeem}!"}
+    return {"pesan": f"Halo, {nama}!"}
