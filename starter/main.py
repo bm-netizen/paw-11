@@ -58,6 +58,12 @@ def tambah_matkul(m: MatkulIn):
     DATA.append(m.model_dump())
     return m 
 # TODO 4: PUT /matkul/{kode} dan DELETE /matkul/{kode} (204)
+# jawaban TODO 4 (PUT)
+@app.put("/matkul/{kode}", response_model=MatkulOut)
+def ubah_matkul(kode: str, m: MatkulIn):
+    lama = cari(kode)
+    lama.update(m.model_dump())
+    return lama
 # TODO tingkat 3: CORSMiddleware untuk http://localhost:3000
 # jawaban TODO tingkat 3
 app.add_middleware(
