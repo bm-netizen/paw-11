@@ -40,7 +40,7 @@ def detail_matkul(kode: str):
 def halo(nama: str):
     return {"pesan": f"Halo, {nama}!"}
 # TODO 3: model MatkulIn dan POST /matkul (201, 409 bila kode sudah ada)
-# jawaban TODO 3
+
 class MatkulIn(BaseModel):
     kode: str = Field(pattern=r"^IF\d{2}-\d{5}$")
     nama: str = Field(min_length=3)
@@ -58,12 +58,16 @@ def tambah_matkul(m: MatkulIn):
     DATA.append(m.model_dump())
     return m 
 # TODO 4: PUT /matkul/{kode} dan DELETE /matkul/{kode} (204)
-# jawaban TODO 4 (PUT)
+
 @app.put("/matkul/{kode}", response_model=MatkulOut)
 def ubah_matkul(kode: str, m: MatkulIn):
     lama = cari(kode)
     lama.update(m.model_dump())
     return lama
+
+@app.delete("/matkul/{kode}", status_code=204)
+def hapus_matkul(kode: str):
+    DATA.remove(cari(kode))
 # TODO tingkat 3: CORSMiddleware untuk http://localhost:3000
 # jawaban TODO tingkat 3
 app.add_middleware(
