@@ -49,3 +49,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# jawaban Bagian 2 no 4
+@app.get("/halo/{nama}")
+def halo(nama: str):
+    return {"pesan": f"Halo, {beeem}!"}
